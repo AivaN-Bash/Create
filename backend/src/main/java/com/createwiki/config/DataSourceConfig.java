@@ -10,6 +10,8 @@ import javax.sql.DataSource;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 @Configuration
 public class DataSourceConfig {
@@ -42,7 +44,7 @@ public class DataSourceConfig {
         config.setMinimumIdle(0);
         config.setIdleTimeout(60_000);
         config.setMaxLifetime(300_000);
-        config.setConnectionTimeout(15_000);
+        config.setConnectionTimeout(20_000);
 
         String trimmed = rawUrl.trim();
         if (trimmed.startsWith("jdbc:")) {
@@ -75,11 +77,49 @@ public class DataSourceConfig {
             jdbc.append(':').append(uri.getPort());
         }
         jdbc.append(uri.getRawPath() == null || uri.getRawPath().isEmpty() ? "/neondb" : uri.getRawPath());
-        if (uri.getRawQuery() != null && !uri.getRawQuery().isEmpty()) {
-            jdbc.append('?').append(uri.getRawQuery());
+
+        String normalizedQuery = normalizeNeonJdbcQuery(uri.getRawQuery());
+        if (!normalizedQuery.isEmpty()) {
+            jdbc.append('?').append(normalizedQuery);
         }
         config.setJdbcUrl(jdbc.toString());
         return new HikariDataSource(config);
+    }
+
+    private String normalizeNeonJdbcQuery(String rawQuery) {
+        List<String> params = new ArrayList<>();
+        boolean hasSslMode = false;
+        boolean hasPrepareThreshold = false;
+
+        if (rawQuery != null && !rawQuery.isBlank()) {
+            for (String part : rawQuery.split("&")) {
+                if (part.isBlank()) continue;
+                int eq = part.indexOf('=');
+                String key = eq >= 0 ? part.substring(0, eq) : part;
+                String val = eq >= 0 ? part.substring(eq + 1) : "";
+
+                // pgjdbc uses camelCase channelBinding and rejects libpq-only params on some versions
+                if ("channel_binding".equalsIgnoreCase(key)) {
+                    params.add("channelBinding=" + val);
+                    continue;
+                }
+                if ("sslmode".equalsIgnoreCase(key)) {
+                    hasSslMode = true;
+                } else if ("prepareThreshold".equalsIgnoreCase(key)) {
+                    hasPrepareThreshold = true;
+                }
+                params.add(part);
+            }
+        }
+
+        if (!hasSslMode) {
+            params.add("sslmode=require");
+        }
+        // Required for Neon PgBouncer transaction pooling compatibility with Hibernate
+        if (!hasPrepareThreshold) {
+            params.add("prepareThreshold=0");
+        }
+        return String.join("&", params);
     }
 
     private String firstNonBlank(String a, String b) {
