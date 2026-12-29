@@ -8,8 +8,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,10 +28,10 @@ public class WikiSeedRunner implements ApplicationRunner {
     }
 
     @Override
-    @Transactional
     public void run(ApplicationArguments args) {
-        if (repository.count() > 0) {
-            log.info("Wiki catalog already initialized ({} entries); skipping seed.", repository.count());
+        long existing = repository.count();
+        if (existing > 0) {
+            log.info("Wiki catalog already initialized ({} entries); skipping seed.", existing);
             return;
         }
 
@@ -62,8 +62,12 @@ public class WikiSeedRunner implements ApplicationRunner {
             entry.setVisualKey(data.visualKey());
             entry.setAccentTone(data.accentTone());
             entry.setSortOrder(data.sortOrder());
-            repository.save(entry);
-            inserted++;
+            try {
+                repository.saveAndFlush(entry);
+                inserted++;
+            } catch (DataIntegrityViolationException ex) {
+                log.info("Concurrent cold-start seed already inserted '{}'; continuing.", data.slug());
+            }
         }
 
         log.info("Wiki seed check complete: inserted {} new entries (total in catalog: {})", inserted, repository.count());
