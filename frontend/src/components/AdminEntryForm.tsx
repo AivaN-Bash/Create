@@ -34,11 +34,11 @@ const CATEGORIES_BY_TYPE: Record<EntryType, EntryCategory[]> = {
 };
 
 const ACCENT_TONES: Array<{ value: AccentTone; swatch: string }> = [
-  { value: 'vermilion', swatch: '#F05A22' },
-  { value: 'brass', swatch: '#D4A14B' },
-  { value: 'cyan', swatch: '#4DA6C9' },
-  { value: 'amber', swatch: '#E59A38' },
-  { value: 'emerald', swatch: '#5EB86E' },
+  { value: 'brass', swatch: '#E6B84C' },
+  { value: 'copper', swatch: '#58B8B0' },
+  { value: 'emerald', swatch: '#5CC47E' },
+  { value: 'amber', swatch: '#E6963B' },
+  { value: 'slate', swatch: '#9AA5B4' },
 ];
 
 function defaultCategoryForType(type: EntryType): EntryCategory {
@@ -54,12 +54,11 @@ function defaultVisualKeyForType(type: EntryType): string {
 function defaultAccentForCategory(cat: EntryCategory): AccentTone {
   switch (cat) {
     case 'FLIGHT':
-    case 'STARTER_BUILD':
-      return 'vermilion';
-    case 'PHYSICS':
-      return 'brass';
     case 'SENSORS':
-      return 'cyan';
+      return 'copper';
+    case 'PHYSICS':
+    case 'STARTER_BUILD':
+      return 'brass';
     case 'OFFROAD':
       return 'amber';
     case 'STARTER_FARM':
@@ -132,7 +131,7 @@ export function AdminEntryForm({
   };
 
   const handleFileUpload = async (file: File) => {
-    if (uploading || saving || deleting) return;
+    if (busy) return;
     setUploading(true);
     setFormError(null);
     try {
@@ -228,13 +227,13 @@ export function AdminEntryForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#332D26] pb-4">
+      <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#2B3544] pb-4">
           <div>
-            <p className="font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#D4A14B] uppercase">
-              {initialEntry ? `EDITING #${initialEntry.id}` : 'NEW PLATE'}
+            <p className="font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#58B8B0] uppercase">
+              {initialEntry ? initialEntry.slug : t.types[type]}
             </p>
-            <h2 className="font-display text-4xl font-black text-[#F3EBDC] uppercase">
+            <h2 className="font-display text-4xl font-black text-[#EFECE4] uppercase">
               {initialEntry ? t.admin.editHeading : t.admin.createHeading}
             </h2>
           </div>
@@ -242,7 +241,7 @@ export function AdminEntryForm({
           <button
             type="submit"
             disabled={busy}
-            className="chamfer-plate-sm inline-flex min-h-[44px] cursor-pointer items-center gap-2 bg-[#F05A22] px-5 py-2.5 text-xs font-black tracking-widest text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            className="chamfer-plate-sm inline-flex min-h-[44px] cursor-pointer items-center gap-2 bg-[#E6B84C] px-5 py-2.5 text-xs font-black tracking-widest text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] transition-all hover:-translate-y-0.5 hover:bg-[#F5CE6E] disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {saving ? t.admin.saving : t.admin.saveBtn}
@@ -250,7 +249,7 @@ export function AdminEntryForm({
         </div>
 
         {formError && (
-          <div className="mt-4 border border-[#E03A3A] bg-[#E03A3A]/15 px-4 py-3 text-sm font-medium text-[#F3EBDC]">
+          <div className="mt-4 border border-[#F06A6A] bg-[#B83232]/20 px-4 py-3 text-sm font-medium text-[#EFECE4]">
             {formError}
           </div>
         )}
@@ -258,11 +257,11 @@ export function AdminEntryForm({
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12">
           {/* Live Card Preview */}
           <div className="md:col-span-5">
-            <p className="font-mono-tech mb-2 text-[11px] font-bold tracking-[0.18em] text-[#D4A14B] uppercase">
+            <p className="font-mono-tech mb-2 text-[11px] font-bold tracking-[0.18em] text-[#58B8B0] uppercase">
               {t.admin.livePreview}
             </p>
-            <div className="chamfer-plate overflow-hidden border border-[#D4A14B]/50 bg-[#141210]">
-              <div className="h-36 w-full border-b border-[#332D26]">
+            <div className="chamfer-plate overflow-hidden border border-[#E6B84C]/50 bg-[#11151B]">
+              <div className="h-36 w-full border-b border-[#2B3544]">
                 <ContraptionDiagram
                   visualKey={visualKey}
                   category={category}
@@ -272,13 +271,13 @@ export function AdminEntryForm({
                 />
               </div>
               <div className="p-3.5">
-                <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#F05A22] uppercase">
+                <span className="font-mono-tech text-[10px] font-bold tracking-wider text-[#58B8B0] uppercase">
                   {t.categories[category]}
                 </span>
-                <p className="font-display mt-0.5 text-2xl font-black text-[#F3EBDC] uppercase">
+                <p className="font-display mt-0.5 text-2xl font-black text-[#EFECE4] uppercase">
                   {previewTitle}
                 </p>
-                <p className="mt-1 line-clamp-2 text-xs text-[#AEA391]">{previewTagline}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-[#9AA5B4]">{previewTagline}</p>
               </div>
             </div>
           </div>
@@ -286,7 +285,7 @@ export function AdminEntryForm({
           {/* Type + Category + Accent Tone + Media Uploader */}
           <div className="space-y-4 md:col-span-7">
             <div>
-              <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#AEA391] uppercase">
+              <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#9AA5B4] uppercase">
                 {t.admin.fields.type}
               </span>
               <div className="mt-1.5 flex flex-wrap gap-2">
@@ -297,8 +296,8 @@ export function AdminEntryForm({
                     onClick={() => handleTypeSelect(itemType)}
                     className={`cursor-pointer border px-3 py-1.5 text-xs font-extrabold uppercase ${
                       type === itemType
-                        ? 'border-[#F3EBDC] bg-[#F3EBDC] text-[#141210] shadow-[3px_3px_0_#F05A22]'
-                        : 'border-[#332D26] bg-[#141210] text-[#F3EBDC]'
+                        ? 'border-[#E6B84C] bg-[#E6B84C] text-[#11151B] shadow-[3px_3px_0_#9C7522]'
+                        : 'border-[#2B3544] bg-[#11151B] text-[#EFECE4]'
                     }`}
                   >
                     {t.types[itemType]}
@@ -309,7 +308,7 @@ export function AdminEntryForm({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#AEA391] uppercase">
+                <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#9AA5B4] uppercase">
                   {t.admin.fields.category}
                 </span>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -320,8 +319,8 @@ export function AdminEntryForm({
                       onClick={() => setCategory(cat)}
                       className={`cursor-pointer border px-2.5 py-1.5 text-[11px] font-bold uppercase ${
                         category === cat
-                          ? 'border-[#D4A14B] bg-[#D4A14B] text-[#141210]'
-                          : 'border-[#332D26] bg-[#141210] text-[#AEA391]'
+                          ? 'border-[#58B8B0] bg-[#58B8B0] text-[#11151B]'
+                          : 'border-[#2B3544] bg-[#11151B] text-[#9AA5B4]'
                       }`}
                     >
                       {t.categories[cat]}
@@ -331,7 +330,7 @@ export function AdminEntryForm({
               </div>
 
               <div>
-                <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#AEA391] uppercase">
+                <span className="font-mono-tech block text-[11px] font-bold tracking-wider text-[#9AA5B4] uppercase">
                   {t.admin.fields.accentTone}
                 </span>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -342,8 +341,8 @@ export function AdminEntryForm({
                       onClick={() => setAccentTone(tone.value)}
                       className={`inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-bold uppercase ${
                         accentTone === tone.value
-                          ? 'border-[#F3EBDC] bg-[#F3EBDC] text-[#141210]'
-                          : 'border-[#332D26] bg-[#141210] text-[#AEA391]'
+                          ? 'border-[#EFECE4] bg-[#EFECE4] text-[#11151B]'
+                          : 'border-[#2B3544] bg-[#11151B] text-[#9AA5B4]'
                       }`}
                     >
                       <span
@@ -369,60 +368,60 @@ export function AdminEntryForm({
       </div>
 
       {/* Bilingual Copy Fields */}
-      <div className="chamfer-plate space-y-4 border border-[#332D26] bg-[#1E1B18] p-5 sm:p-6">
+      <div className="chamfer-plate space-y-4 border border-[#2B3544] bg-[#181E27] p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#D4A14B] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#E6B84C] uppercase">
               {t.admin.fields.titleEn} *
             </span>
             <input
               required
               value={titleEn}
               onChange={(e) => setTitleEn(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#D4A14B] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#E6B84C] uppercase">
               {t.admin.fields.titleTh} *
             </span>
             <input
               required
               value={titleTh}
               onChange={(e) => setTitleTh(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.taglineEn} *
             </span>
             <input
               required
               value={taglineEn}
               onChange={(e) => setTaglineEn(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.taglineTh} *
             </span>
             <input
               required
               value={taglineTh}
               onChange={(e) => setTaglineTh(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.eli5En} *
             </span>
             <textarea
@@ -430,11 +429,11 @@ export function AdminEntryForm({
               rows={3}
               value={eli5En}
               onChange={(e) => setEli5En(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.eli5Th} *
             </span>
             <textarea
@@ -442,57 +441,57 @@ export function AdminEntryForm({
               rows={3}
               value={eli5Th}
               onChange={(e) => setEli5Th(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2.5 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2.5 text-sm text-[#EFECE4]"
             />
           </label>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.funFactEn}
             </span>
             <input
               value={funFactEn}
               onChange={(e) => setFunFactEn(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2 text-sm text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.funFactTh}
             </span>
             <input
               value={funFactTh}
               onChange={(e) => setFunFactTh(e.target.value)}
-              className="mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2 text-sm text-[#F3EBDC]"
+              className="mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2 text-sm text-[#EFECE4]"
             />
           </label>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.slug}
             </span>
             <input
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              className="font-mono-tech mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2 text-xs text-[#F3EBDC]"
+              className="font-mono-tech mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2 text-xs text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.visualKey}
             </span>
             <input
               value={visualKey}
               onChange={(e) => setVisualKey(e.target.value)}
-              className="font-mono-tech mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2 text-xs text-[#F3EBDC]"
+              className="font-mono-tech mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2 text-xs text-[#EFECE4]"
             />
           </label>
           <label className="block">
-            <span className="font-mono-tech text-[11px] font-bold text-[#AEA391] uppercase">
+            <span className="font-mono-tech text-[11px] font-bold text-[#9AA5B4] uppercase">
               {t.admin.fields.sortOrder}
             </span>
             <input
@@ -500,7 +499,7 @@ export function AdminEntryForm({
               inputMode="numeric"
               value={sortOrderInput}
               onChange={(e) => setSortOrderInput(e.target.value.replace(/[^0-9-]/g, ''))}
-              className="font-mono-tech mt-1 w-full border border-[#332D26] bg-[#141210] px-3 py-2 text-xs text-[#F3EBDC]"
+              className="font-mono-tech mt-1 w-full border border-[#2B3544] bg-[#11151B] px-3 py-2 text-xs text-[#EFECE4]"
             />
           </label>
         </div>
@@ -515,18 +514,18 @@ export function AdminEntryForm({
       />
 
       {/* Bottom Save & 2-Tap Delete Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#332D26] pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2B3544] pt-5">
         {initialEntry ? (
           confirmDelete ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-[#E03A3A]">
+              <span className="text-xs font-bold text-[#F06A6A]">
                 {t.admin.confirmDelete}
               </span>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void handleDeleteClick()}
-                className="cursor-pointer bg-[#E03A3A] px-3.5 py-2 text-xs font-black text-[#141210] uppercase disabled:opacity-60"
+                className="cursor-pointer bg-[#B83232] px-3.5 py-2 text-xs font-black text-[#EFECE4] uppercase disabled:opacity-60"
               >
                 {deleting ? '...' : t.admin.deleteBtn}
               </button>
@@ -534,7 +533,7 @@ export function AdminEntryForm({
                 type="button"
                 disabled={busy}
                 onClick={() => setConfirmDelete(false)}
-                className="cursor-pointer border border-[#332D26] px-3 py-2 text-xs font-bold text-[#F3EBDC]"
+                className="cursor-pointer border border-[#2B3544] px-3 py-2 text-xs font-bold text-[#EFECE4]"
               >
                 {t.admin.cancelBtn}
               </button>
@@ -544,7 +543,7 @@ export function AdminEntryForm({
               type="button"
               disabled={busy}
               onClick={() => setConfirmDelete(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 border border-[#E03A3A]/70 px-4 py-2.5 text-xs font-bold text-[#E03A3A] uppercase hover:bg-[#E03A3A] hover:text-[#141210] disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-[#F06A6A]/70 px-4 py-2.5 text-xs font-bold text-[#F06A6A] uppercase hover:bg-[#B83232] hover:text-[#EFECE4] disabled:opacity-60"
             >
               <Trash2 className="h-4 w-4" />
               {t.admin.deleteBtn}
@@ -557,7 +556,7 @@ export function AdminEntryForm({
         <button
           type="submit"
           disabled={busy}
-          className="chamfer-plate-sm inline-flex min-h-[48px] cursor-pointer items-center gap-2 bg-[#F05A22] px-7 py-3 text-sm font-black tracking-widest text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="chamfer-plate-sm inline-flex min-h-[48px] cursor-pointer items-center gap-2 bg-[#E6B84C] px-7 py-3 text-sm font-black tracking-widest text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] transition-all hover:-translate-y-0.5 hover:bg-[#F5CE6E] disabled:opacity-60"
         >
           <Save className="h-4 w-4" />
           {saving ? t.admin.saving : t.admin.saveBtn}

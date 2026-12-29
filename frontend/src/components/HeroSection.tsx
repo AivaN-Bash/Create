@@ -5,24 +5,18 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowDown, Compass, Flame } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Compass, Wrench } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import type { AppRoute } from '../hooks/useRoute';
 import type { Dictionary } from '../lib/i18n';
 import { springs } from '../lib/motion';
 
 interface HeroSectionProps {
   t: Dictionary;
-  blockCount: number;
-  farmCount: number;
-  buildCount: number;
+  onNavigate: (next: AppRoute) => void;
 }
 
-export function HeroSection({
-  t,
-  blockCount,
-  farmCount,
-  buildCount,
-}: HeroSectionProps) {
+export function HeroSection({ t, onNavigate }: HeroSectionProps) {
   const trackRef = useRef<HTMLElement | null>(null);
   const prefersReduced = useReducedMotion();
   const [viewportWidth, setViewportWidth] = useState<number>(() =>
@@ -52,7 +46,6 @@ export function HeroSection({
 
   const travelX = Math.max(260, viewportWidth * 0.44);
 
-  // Airship flight path: enters right-low -> banks dead-center -> flies high left
   const airshipX = useTransform(
     smoothProgress,
     [0, 0.5, 1],
@@ -74,7 +67,6 @@ export function HeroSection({
     prefersReduced ? [1, 1, 1] : [0.84, 1.06, 0.92]
   );
 
-  // Opposing typography parallax
   const rearTextX = useTransform(
     smoothProgress,
     [0, 1],
@@ -86,7 +78,6 @@ export function HeroSection({
     prefersReduced ? ['0%', '0%'] : ['-3%', '5%']
   );
 
-  // Background flywheel cogs
   const cogRotateA = useTransform(cogProgress, [0, 1], prefersReduced ? [0, 0] : [0, 110]);
   const cogRotateB = useTransform(cogProgress, [0, 1], prefersReduced ? [0, 0] : [0, -145]);
 
@@ -95,10 +86,10 @@ export function HeroSection({
       id="hero"
       ref={trackRef}
       style={{ overflowX: 'clip' }}
-      className="relative h-[215vh] w-full bg-[#141210]"
+      className="relative h-[215vh] w-full bg-[#11151B]"
     >
       <div className="blueprint-bg sticky top-0 flex h-screen w-full flex-col justify-between overflow-hidden px-4 pt-24 pb-10 sm:px-8 lg:px-14">
-        {/* Layer z-5: Slow-turning giant mechanical cog silhouettes */}
+        {/* Layer z-5: Slow-turning cast-iron cog silhouettes */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[5] overflow-hidden"
@@ -106,7 +97,7 @@ export function HeroSection({
           <motion.svg
             style={{ rotate: cogRotateA }}
             viewBox="0 0 200 200"
-            className="absolute -top-24 -left-24 h-[380px] w-[380px] text-[#24201B] sm:h-[520px] sm:w-[520px]"
+            className="absolute -top-24 -left-24 h-[380px] w-[380px] text-[#1C232E] sm:h-[520px] sm:w-[520px]"
           >
             <circle
               cx="100"
@@ -122,7 +113,7 @@ export function HeroSection({
           <motion.svg
             style={{ rotate: cogRotateB }}
             viewBox="0 0 200 200"
-            className="absolute -right-28 -bottom-24 h-[420px] w-[420px] text-[#24201B] sm:h-[560px] sm:w-[560px]"
+            className="absolute -right-28 -bottom-24 h-[420px] w-[420px] text-[#1C232E] sm:h-[560px] sm:w-[560px]"
           >
             <circle
               cx="100"
@@ -137,35 +128,25 @@ export function HeroSection({
           </motion.svg>
         </div>
 
-        {/* Top Issue Stamp Strip */}
-        <div className="relative z-30 mx-auto flex w-full max-w-7xl items-center justify-between border-b border-[#332D26] pb-3">
-          <span className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-[#D4A14B] uppercase">
-            <Compass className="h-3.5 w-3.5 text-[#F05A22]" />
+        {/* Top Field Manual Header */}
+        <div className="relative z-30 mx-auto flex w-full max-w-7xl items-center justify-between border-b border-[#2B3544] pb-3">
+          <span className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] text-[#58B8B0] uppercase">
+            <Compass className="h-3.5 w-3.5 text-[#E6B84C]" />
             {t.hero.issueTag}
           </span>
-          <div className="font-mono-tech hidden items-center gap-5 text-[11px] font-bold tracking-[0.16em] text-[#AEA391] sm:flex">
-            <span>
-              <strong className="text-[#F3EBDC]">{blockCount || 35}</strong> {t.hero.statsBlocks}
-            </span>
-            <span className="text-[#D4A14B]">/</span>
-            <span>
-              <strong className="text-[#F3EBDC]">{farmCount || 3}</strong> {t.hero.statsFarms}
-            </span>
-            <span className="text-[#D4A14B]">/</span>
-            <span>
-              <strong className="text-[#F3EBDC]">{buildCount || 2}</strong> {t.hero.statsBuilds}
-            </span>
-          </div>
+          <span className="font-mono-tech hidden text-[11px] font-bold tracking-[0.2em] text-[#9AA5B4] uppercase sm:inline">
+            {t.brand.subtitle}
+          </span>
         </div>
 
         {/* 3-Layer Editorial Z-Sandwich Stage */}
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center justify-center">
-          {/* Layer z-15: Rear solid Bone Masthead */}
+          {/* Layer z-15: Rear solid Warm Parchment Masthead */}
           <motion.div
             style={{ x: rearTextX }}
             className="pointer-events-none absolute inset-x-0 top-[14%] z-[15] flex flex-col items-center select-none sm:top-[10%]"
           >
-            <h1 className="font-display text-center text-[23vw] leading-[0.82] font-black tracking-[-0.03em] text-[#F3EBDC] uppercase sm:text-[18vw] lg:text-[196px]">
+            <h1 className="font-display text-center text-[23vw] leading-[0.82] font-black tracking-[-0.03em] text-[#EFECE4] uppercase sm:text-[18vw] lg:text-[196px]">
               {t.brand.prefix}
               <span className="sr-only">: {t.brand.title}</span>
             </h1>
@@ -188,7 +169,7 @@ export function HeroSection({
               height={559}
               fetchPriority="high"
               decoding="async"
-              className="w-[310px] max-w-[82vw] select-none drop-shadow-[0_28px_36px_rgba(13,11,10,0.85)] sm:w-[480px] lg:w-[610px]"
+              className="w-[310px] max-w-[82vw] select-none drop-shadow-[0_28px_38px_rgba(11,14,19,0.9)] sm:w-[480px] lg:w-[610px]"
             />
           </motion.div>
 
@@ -206,39 +187,42 @@ export function HeroSection({
           </motion.div>
         </div>
 
-        {/* Bottom Editorial Lead & CTA Bar */}
-        <div className="relative z-30 mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-4 border-t border-[#332D26] pt-4 md:grid-cols-12">
-          <p className="max-w-xl text-sm text-[#F3EBDC]/90 sm:text-base md:col-span-6">
+        {/* Bottom Editorial Lead & Direct Route CTAs */}
+        <div className="relative z-30 mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-4 border-t border-[#2B3544] pt-4 md:grid-cols-12">
+          <p className="max-w-xl text-sm text-[#EFECE4]/90 sm:text-base md:col-span-6">
             {t.hero.lead}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 md:col-span-4 md:justify-end">
-            <a
-              href="#blocks"
-              className="chamfer-plate-sm inline-flex items-center gap-2 bg-[#F05A22] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC] transition-transform hover:-translate-y-0.5 sm:text-sm"
+            <button
+              type="button"
+              onClick={() => onNavigate('/blocks')}
+              className="chamfer-plate-sm inline-flex cursor-pointer items-center gap-2 bg-[#E6B84C] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] transition-all hover:-translate-y-0.5 hover:bg-[#F5CE6E] sm:text-sm"
             >
-              <Flame className="h-4 w-4" />
-              {t.hero.ctaBlocks}
-            </a>
-            <a
-              href="#farms"
-              className="chamfer-plate-sm inline-flex items-center gap-2 border border-[#D4A14B] bg-[#1E1B18] px-4 py-2.5 text-xs font-bold tracking-wider text-[#F3EBDC] uppercase transition-colors hover:bg-[#D4A14B] hover:text-[#141210] sm:text-sm"
+              <span>{t.hero.ctaBlocks}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/builds')}
+              className="chamfer-plate-sm inline-flex cursor-pointer items-center gap-2 border border-[#58B8B0] bg-[#181E27] px-4 py-2.5 text-xs font-bold tracking-wider text-[#EFECE4] uppercase transition-colors hover:bg-[#58B8B0] hover:text-[#11151B] sm:text-sm"
             >
-              {t.hero.ctaFarms}
-            </a>
+              <Wrench className="h-3.5 w-3.5" />
+              <span>{t.hero.ctaBuilds}</span>
+            </button>
           </div>
 
-          <div className="font-mono-tech hidden items-center justify-end gap-2 text-[11px] font-bold tracking-[0.2em] text-[#D4A14B] md:col-span-2 md:flex">
+          <div className="font-mono-tech hidden items-center justify-end gap-2 text-[11px] font-bold tracking-[0.2em] text-[#E6B84C] md:col-span-2 md:flex">
             <span>{t.hero.scrollCue}</span>
-            <ArrowDown className="h-4 w-4 motion-safe:animate-bounce text-[#F05A22]" />
+            <ArrowDown className="h-4 w-4 motion-safe:animate-bounce text-[#58B8B0]" />
           </div>
         </div>
       </div>
 
-      {/* Single -7deg bottom architectural slice transitioning into Section 01 */}
+      {/* Single -7deg bottom architectural slice transitioning into HomePortals */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-1 z-30 h-14 bg-[#141210]"
+        className="pointer-events-none absolute inset-x-0 -bottom-1 z-30 h-14 bg-[#11151B]"
         style={{ clipPath: 'polygon(0 70%, 100% 0, 100% 100%, 0 100%)' }}
       />
     </section>

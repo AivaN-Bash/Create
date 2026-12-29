@@ -7,8 +7,6 @@ import { ContraptionDiagram } from './ContraptionDiagram';
 
 interface BlocksMagazineProps {
   entries: WikiEntry[];
-  allBlocksCount: number;
-  categoryCounts: Record<string, number>;
   locale: Locale;
   t: Dictionary;
   loading: boolean;
@@ -30,16 +28,14 @@ const BLOCK_CATEGORIES: Array<EntryCategory | 'ALL'> = [
 ];
 
 const CATEGORY_BADGE_STYLE: Record<string, string> = {
-  FLIGHT: 'border-[#F05A22]/70 text-[#F05A22]',
-  PHYSICS: 'border-[#D4A14B]/70 text-[#D4A14B]',
-  SENSORS: 'border-[#4DA6C9]/70 text-[#4DA6C9]',
-  OFFROAD: 'border-[#E59A38]/70 text-[#E59A38]',
+  FLIGHT: 'border-[#58B8B0]/70 text-[#58B8B0]',
+  PHYSICS: 'border-[#E6B84C]/70 text-[#E6B84C]',
+  SENSORS: 'border-[#58B8B0]/70 text-[#58B8B0]',
+  OFFROAD: 'border-[#E6B84C]/70 text-[#E6B84C]',
 };
 
 export function BlocksMagazine({
   entries,
-  allBlocksCount,
-  categoryCounts,
   locale,
   t,
   loading,
@@ -54,76 +50,70 @@ export function BlocksMagazine({
   const showEditorialLead = !searchQuery.trim() && activeCategory === 'ALL' && entries.length >= 3;
 
   return (
-    <section
-      id="blocks"
-      className="relative mx-auto w-full max-w-7xl px-4 pt-20 pb-24 sm:px-8 lg:px-10"
-    >
-      {/* Ghost background watermark */}
-      <div
+    <section className="relative mx-auto min-h-[75vh] w-full max-w-7xl px-4 pt-28 pb-24 sm:px-8 lg:px-10">
+      {/* Subtle cropped cog silhouette watermark (zero digits) */}
+      <svg
         aria-hidden="true"
-        className="font-display pointer-events-none absolute top-6 right-4 z-0 text-[22vw] leading-none font-black text-[#24201B] uppercase select-none lg:text-[180px]"
+        viewBox="0 0 220 220"
+        className="pointer-events-none absolute top-14 right-4 z-0 h-56 w-56 text-[#1C232E] sm:h-72 sm:w-72"
       >
-        35 BLOCKS
-      </div>
+        <circle
+          cx="110"
+          cy="110"
+          r="84"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="22"
+          strokeDasharray="20 14"
+        />
+        <circle cx="110" cy="110" r="46" fill="none" stroke="currentColor" strokeWidth="8" />
+      </svg>
 
       {/* Section Header */}
-      <div className="relative z-10 mb-10 flex flex-col gap-4 border-b border-[#332D26] pb-8 md:flex-row md:items-end md:justify-between">
-        <div className="flex items-start gap-5">
-          <div className="flex flex-col items-center">
-            <span className="font-display text-6xl leading-none font-black text-[#F05A22] sm:text-7xl">
-              01
-            </span>
-            <span aria-hidden="true" className="mt-1 h-[2px] w-12 bg-[#D4A14B]" />
-          </div>
-          <div>
-            <p className="font-mono-tech text-xs font-bold tracking-[0.22em] text-[#D4A14B] uppercase">
-              {t.blocks.sectionKicker}
-            </p>
-            <h2 className="font-display mt-1 text-5xl leading-[0.92] font-black tracking-tight text-[#F3EBDC] uppercase sm:text-6xl">
-              {t.blocks.sectionTitle}
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm text-[#AEA391] sm:text-base">
-              {t.blocks.sectionLead}
-            </p>
-          </div>
+      <div className="relative z-10 mb-10 border-b border-[#2B3544] pb-8">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="h-[3px] w-6 bg-[#E6B84C]" />
+          <p className="font-mono-tech text-xs font-bold tracking-[0.22em] text-[#58B8B0] uppercase">
+            {t.blocks.sectionKicker}
+          </p>
         </div>
-
-        <p className="font-mono-tech text-xs font-bold tracking-wider text-[#D4A14B]">
-          {t.blocks.showingCount(entries.length, allBlocksCount)}
+        <h1 className="font-display mt-2 text-5xl leading-[0.94] font-black tracking-tight text-[#EFECE4] uppercase sm:text-6xl">
+          {t.blocks.sectionTitle}
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm text-[#9AA5B4] sm:text-base">
+          {t.blocks.sectionLead}
         </p>
       </div>
 
       {/* Sticky 240px Left Rail + 12-Col Asymmetric Magazine Grid */}
       <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-start">
         <aside className="w-full shrink-0 lg:sticky lg:top-24 lg:w-[240px]">
-          <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-4">
-            {/* Search Input */}
+          <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-4">
             <label htmlFor="block-search" className="sr-only">
               {t.blocks.searchPlaceholder}
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#D4A14B]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#E6B84C]" />
               <input
                 id="block-search"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder={t.blocks.searchPlaceholder}
-                className="w-full border border-[#332D26] bg-[#141210] py-2.5 pr-8 pl-9 text-sm text-[#F3EBDC] placeholder-[#AEA391]/70 transition-colors focus:border-[#F05A22]"
+                className="w-full border border-[#2B3544] bg-[#11151B] py-2.5 pr-8 pl-9 text-sm text-[#EFECE4] placeholder-[#9AA5B4]/70 transition-colors focus:border-[#E6B84C]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer p-1 text-[#AEA391] hover:text-[#F3EBDC]"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer p-1 text-[#9AA5B4] hover:text-[#EFECE4]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Atlus High-Contrast Category Pills */}
             <div
               role="tablist"
               aria-label="Block Categories"
@@ -131,7 +121,6 @@ export function BlocksMagazine({
             >
               {BLOCK_CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat;
-                const count = cat === 'ALL' ? allBlocksCount : (categoryCounts[cat] ?? 0);
                 const label = cat === 'ALL' ? t.blocks.allCategories : t.categories[cat];
                 return (
                   <button
@@ -142,18 +131,11 @@ export function BlocksMagazine({
                     onClick={() => onCategoryChange(cat)}
                     className={`flex cursor-pointer items-center justify-between border px-3 py-2 text-left text-xs font-extrabold tracking-wider uppercase transition-all ${
                       isActive
-                        ? 'border-[#F3EBDC] bg-[#F3EBDC] text-[#141210] shadow-[4px_4px_0_#F05A22]'
-                        : 'border-[#332D26] bg-[#141210] text-[#F3EBDC] hover:border-[#D4A14B] hover:text-[#D4A14B]'
+                        ? 'border-[#E6B84C] bg-[#E6B84C] text-[#11151B] shadow-[4px_4px_0_#9C7522]'
+                        : 'border-[#2B3544] bg-[#11151B] text-[#EFECE4] hover:border-[#E6B84C] hover:text-[#E6B84C]'
                     }`}
                   >
                     <span>{label}</span>
-                    <span
-                      className={`font-mono-tech ml-2 text-[11px] ${
-                        isActive ? 'text-[#F05A22]' : 'text-[#AEA391]'
-                      }`}
-                    >
-                      {String(count).padStart(2, '0')}
-                    </span>
                   </button>
                 );
               })}
@@ -166,7 +148,7 @@ export function BlocksMagazine({
                   onSearchChange('');
                   onCategoryChange('ALL');
                 }}
-                className="font-mono-tech mt-4 w-full cursor-pointer border border-[#D4A14B]/50 py-2 text-[11px] font-bold tracking-widest text-[#D4A14B] uppercase transition-colors hover:bg-[#D4A14B] hover:text-[#141210]"
+                className="font-mono-tech mt-4 w-full cursor-pointer border border-[#58B8B0]/60 py-2 text-[11px] font-bold tracking-widest text-[#58B8B0] uppercase transition-colors hover:bg-[#58B8B0] hover:text-[#11151B]"
               >
                 {t.blocks.clearFilters}
               </button>
@@ -177,18 +159,18 @@ export function BlocksMagazine({
         {/* Right Catalog Stage */}
         <div className="min-w-0 flex-1">
           {error ? (
-            <div className="chamfer-plate border border-[#E03A3A] bg-[#1E1B18] p-8 text-center">
-              <AlertTriangle className="mx-auto h-10 w-10 text-[#E03A3A]" />
-              <h3 className="font-display mt-3 text-3xl font-black text-[#F3EBDC] uppercase">
+            <div className="chamfer-plate border border-[#F06A6A] bg-[#181E27] p-8 text-center">
+              <AlertTriangle className="mx-auto h-10 w-10 text-[#F06A6A]" />
+              <h2 className="font-display mt-3 text-3xl font-black text-[#EFECE4] uppercase">
                 {t.states.errorTitle}
-              </h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#AEA391]">
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#9AA5B4]">
                 {t.states.errorDesc} ({error})
               </p>
               <button
                 type="button"
                 onClick={onRetry}
-                className="mt-5 inline-flex cursor-pointer items-center gap-2 bg-[#F05A22] px-5 py-2.5 text-xs font-extrabold tracking-widest text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC]"
+                className="mt-5 inline-flex cursor-pointer items-center gap-2 bg-[#E6B84C] px-5 py-2.5 text-xs font-extrabold tracking-widest text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] hover:bg-[#F5CE6E]"
               >
                 <RefreshCw className="h-4 w-4" />
                 {t.states.retry}
@@ -199,27 +181,27 @@ export function BlocksMagazine({
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="chamfer-plate h-72 motion-safe:animate-pulse border border-[#332D26] bg-[#1E1B18] p-5"
+                  className="chamfer-plate h-72 motion-safe:animate-pulse border border-[#2B3544] bg-[#181E27] p-5"
                 >
-                  <div className="h-36 w-full bg-[#141210]" />
-                  <div className="mt-4 h-5 w-2/3 bg-[#24201B]" />
-                  <div className="mt-2 h-4 w-full bg-[#24201B]" />
+                  <div className="h-36 w-full bg-[#11151B]" />
+                  <div className="mt-4 h-5 w-2/3 bg-[#202834]" />
+                  <div className="mt-2 h-4 w-full bg-[#202834]" />
                 </div>
               ))}
             </div>
           ) : entries.length === 0 ? (
-            <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-12 text-center">
-              <h3 className="font-display text-4xl font-black text-[#F3EBDC] uppercase">
+            <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-12 text-center">
+              <h2 className="font-display text-4xl font-black text-[#EFECE4] uppercase">
                 {t.states.emptyTitle}
-              </h3>
-              <p className="mt-2 text-sm text-[#AEA391]">{t.states.emptyDesc}</p>
+              </h2>
+              <p className="mt-2 text-sm text-[#9AA5B4]">{t.states.emptyDesc}</p>
               <button
                 type="button"
                 onClick={() => {
                   onSearchChange('');
                   onCategoryChange('ALL');
                 }}
-                className="mt-5 cursor-pointer bg-[#F05A22] px-5 py-2.5 text-xs font-extrabold tracking-widest text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC]"
+                className="mt-5 cursor-pointer bg-[#E6B84C] px-5 py-2.5 text-xs font-extrabold tracking-widest text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] hover:bg-[#F5CE6E]"
               >
                 {t.blocks.clearFilters}
               </button>
@@ -252,11 +234,28 @@ export function BlocksMagazine({
                     <button
                       type="button"
                       onClick={() => onSelectEntry(entry)}
-                      className="chamfer-plate group relative flex h-full w-full cursor-pointer flex-col overflow-hidden border border-[#332D26] bg-[#1E1B18] text-left transition-all duration-150 hover:-translate-y-1 hover:border-[#F05A22] hover:shadow-[4px_4px_0_#F05A22] focus-visible:-translate-y-1 focus-visible:border-[#F05A22]"
+                      className="chamfer-plate group relative flex h-full w-full cursor-pointer flex-col overflow-hidden border border-[#2B3544] bg-[#181E27] text-left transition-all duration-150 hover:-translate-y-1 hover:border-[#E6B84C] hover:shadow-[4px_4px_0_#E6B84C] focus-visible:-translate-y-1 focus-visible:border-[#E6B84C]"
                     >
+                      {/* Subtle cropped cog silhouette behind card content */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 120 120"
+                        className="pointer-events-none absolute -right-7 -bottom-7 z-[1] h-28 w-28 text-[#1C232E]"
+                      >
+                        <circle
+                          cx="60"
+                          cy="60"
+                          r="42"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="12"
+                          strokeDasharray="12 10"
+                        />
+                      </svg>
+
                       {/* Visual Stage */}
                       <div
-                        className={`relative w-full overflow-hidden border-b border-[#332D26] bg-[#141210] ${
+                        className={`relative z-10 w-full overflow-hidden border-b border-[#2B3544] bg-[#11151B] ${
                           isLead ? 'h-56 sm:h-72' : isSideStack ? 'h-36' : 'h-40'
                         }`}
                       >
@@ -271,22 +270,17 @@ export function BlocksMagazine({
                           />
                         </div>
 
-                        {/* Plate Index & Category Chip */}
-                        <span className="font-mono-tech absolute top-3 left-3 border border-[#332D26] bg-[#141210]/95 px-2 py-0.5 text-[11px] font-bold text-[#D4A14B]">
-                          #{String(entry.sortOrder).padStart(2, '0')}
-                        </span>
                         <span
-                          className={`font-mono-tech absolute bottom-3 left-3 border bg-[#141210]/95 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
-                            CATEGORY_BADGE_STYLE[entry.category] ?? 'border-[#D4A14B] text-[#D4A14B]'
+                          className={`font-mono-tech absolute bottom-3 left-3 border bg-[#11151B]/95 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
+                            CATEGORY_BADGE_STYLE[entry.category] ?? 'border-[#58B8B0] text-[#58B8B0]'
                           }`}
                         >
                           {t.categories[entry.category]}
                         </span>
 
-                        {/* Atlus -7deg Inspect Ribbon revealed on hover */}
                         <span
                           aria-hidden="true"
-                          className="font-mono-tech absolute right-3 bottom-3 inline-flex -rotate-[7deg] items-center gap-1 bg-[#F05A22] px-2.5 py-1 text-[10px] font-black tracking-widest text-[#141210] uppercase opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                          className="font-mono-tech absolute right-3 bottom-3 inline-flex -rotate-[7deg] items-center gap-1 bg-[#E6B84C] px-2.5 py-1 text-[10px] font-black tracking-widest text-[#11151B] uppercase opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                         >
                           {t.blocks.inspectCta}
                           <ArrowUpRight className="h-3 w-3" />
@@ -294,29 +288,26 @@ export function BlocksMagazine({
                       </div>
 
                       {/* Editorial Body */}
-                      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                      <div className="relative z-10 flex flex-1 flex-col justify-between p-4 sm:p-5">
                         <div>
-                          <h3
-                            className={`font-display leading-tight font-black tracking-wide text-[#F3EBDC] uppercase transition-colors group-hover:text-[#F05A22] ${
+                          <h2
+                            className={`font-display leading-tight font-black tracking-wide text-[#EFECE4] uppercase transition-colors group-hover:text-[#E6B84C] ${
                               isLead ? 'text-3xl sm:text-4xl' : 'text-2xl'
                             }`}
                           >
                             {title}
-                          </h3>
-                          <p className="mt-1.5 text-sm font-medium text-[#AEA391]">{tagline}</p>
+                          </h2>
+                          <p className="mt-1.5 text-sm font-medium text-[#9AA5B4]">{tagline}</p>
                           {isLead && (
-                            <p className="mt-4 border-l-2 border-[#F05A22] pl-3 text-sm text-[#F3EBDC]/90">
+                            <p className="mt-4 border-l-2 border-[#E6B84C] pl-3 text-sm text-[#EFECE4]/90">
                               {eli5}
                             </p>
                           )}
                         </div>
 
-                        <div className="font-mono-tech mt-4 flex items-center justify-between border-t border-[#332D26] pt-3 text-[11px] text-[#AEA391]">
-                          <span>
-                            {entry.ingredients.length} {locale === 'en' ? 'PARTS' : 'ชิ้นส่วน'}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-bold text-[#D4A14B] group-hover:text-[#F05A22]">
-                            {entry.steps.length} {locale === 'en' ? 'STEPS' : 'ขั้นตอน'}
+                        <div className="font-mono-tech mt-4 flex items-center justify-end border-t border-[#2B3544] pt-3 text-[11px]">
+                          <span className="inline-flex items-center gap-1 font-bold text-[#E6B84C] group-hover:text-[#F5CE6E]">
+                            {t.blocks.inspectCta}
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
                         </div>

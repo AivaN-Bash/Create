@@ -22,12 +22,12 @@
   }
 
   ::selection {
-    background-color: var(--accent-vermilion);
+    background-color: var(--accent-brass);
     color: var(--bg-ground);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-vermilion);
+    outline: 2px solid var(--accent-brass);
     outline-offset: 3px;
   }
 }
@@ -53,13 +53,13 @@
   display: none;
 }
 
-/* Blueprint drafting canvas with subtle crosshair ticks */
+/* Cast-Iron Blueprint drafting canvas with subtle oxidized copper/brass grid */
 .blueprint-bg {
   background-color: var(--bg-ground);
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(212, 161, 75, 0.09) 1px, transparent 0),
-    linear-gradient(to right, rgba(243, 235, 220, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 235, 220, 0.03) 1px, transparent 1px);
+    radial-gradient(circle at 1px 1px, rgba(88, 184, 176, 0.1) 1px, transparent 0),
+    linear-gradient(to right, rgba(239, 236, 228, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 236, 228, 0.03) 1px, transparent 1px);
   background-size: 32px 32px, 128px 128px, 128px 128px;
 }
 
@@ -68,7 +68,7 @@
   contain-intrinsic-size: 320px;
 }
 
-/* 12px chamfered blueprint dog-ear corner */
+/* Chamfered blueprint dog-ear corner */
 .chamfer-plate {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
@@ -82,7 +82,7 @@
   color: transparent;
   -webkit-text-stroke: 2px var(--ink-primary);
   paint-order: stroke fill;
-  filter: drop-shadow(0 6px 14px rgba(13, 11, 10, 0.85));
+  filter: drop-shadow(0 6px 16px rgba(11, 14, 19, 0.9));
 }
 
 @media (min-width: 768px) {
@@ -173,7 +173,7 @@
   animation: steam-drift 1.6s ease-out infinite;
 }
 
-/* Pause idle catalog SVG animations until hovered/focused to keep compositor cool */
+/* Pause idle catalog SVG animations until hovered/focused */
 .diagram-idle .svg-spin,
 .diagram-idle .svg-spin-fast,
 .diagram-idle .svg-spin-rev,

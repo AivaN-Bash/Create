@@ -1,16 +1,19 @@
 :root {
-  --bg-ground: #141210;
-  --bg-plate: #1e1b18;
-  --bg-scrim: #0d0b0a;
-  --border-plate: #332d26;
-  --ink-primary: #f3ebdc;
-  --ink-muted: #aea391;
-  --ink-ghost: #24201b;
-  --accent-vermilion: #f05a22;
-  --accent-brass: #d4a14b;
-  --status-ok: #5eb86e;
-  --status-danger: #e03a3a;
-  --status-info: #4da6c9;
+  --bg-ground: #11151b;
+  --bg-plate: #181e27;
+  --bg-plate-elevated: #202834;
+  --bg-scrim: #0b0e13;
+  --border-plate: #2b3544;
+  --ink-primary: #efece4;
+  --ink-muted: #9aa5b4;
+  --ink-ghost: #1c232e;
+  --accent-brass: #e6b84c;
+  --accent-brass-spark: #f5ce6e;
+  --accent-brass-deep: #9c7522;
+  --accent-copper: #58b8b0;
+  --status-ok: #5cc47e;
+  --status-danger-fill: #b83232;
+  --status-danger-ink: #f06a6a;
   --angle-slash: -7deg;
 
   --font-display: 'Big Shoulders Display', 'Chakra Petch', sans-serif;

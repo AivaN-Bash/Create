@@ -14,6 +14,7 @@ export interface Dictionary {
     skip: string;
   };
   nav: {
+    home: string;
     blocks: string;
     farms: string;
     builds: string;
@@ -26,10 +27,21 @@ export interface Dictionary {
     lead: string;
     scrollCue: string;
     ctaBlocks: string;
-    ctaFarms: string;
-    statsBlocks: string;
-    statsFarms: string;
-    statsBuilds: string;
+    ctaBuilds: string;
+  };
+  portals: {
+    kicker: string;
+    heading: string;
+    lead: string;
+    blocksTitle: string;
+    blocksPitch: string;
+    blocksCta: string;
+    farmsTitle: string;
+    farmsPitch: string;
+    farmsCta: string;
+    buildsTitle: string;
+    buildsPitch: string;
+    buildsCta: string;
   };
   blocks: {
     sectionKicker: string;
@@ -37,7 +49,6 @@ export interface Dictionary {
     sectionLead: string;
     searchPlaceholder: string;
     allCategories: string;
-    showingCount: (shown: number, total: number) => string;
     clearFilters: string;
     inspectCta: string;
   };
@@ -131,13 +142,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: 'VISUAL FIELD GUIDE',
     },
     intro: {
-      badge: 'WORKSHOP DOSSIER // NO. 40',
+      badge: 'WORKSHOP ARCHIVE',
       skip: 'SKIP INTRO',
     },
     nav: {
+      home: 'Home',
       blocks: 'Blocks',
       farms: 'EZ Farms',
-      builds: 'Basic Builds',
+      builds: 'Builds',
       admin: 'Admin Studio',
       backToWiki: 'Back to Field Guide',
       langToggleAria: 'Switch language between English and Thai',
@@ -146,31 +158,44 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       issueTag: 'FIELD MANUAL // EN · TH',
       lead: 'Every spinning gear, hot-air envelope, starter farm, and flying contraption explained so clearly a 5-year-old could launch an airship.',
       scrollCue: 'SCROLL TO LAUNCH',
-      ctaBlocks: 'Explore 35 Blocks',
-      ctaFarms: 'EZ Starter Farms',
-      statsBlocks: 'BLOCKS',
-      statsFarms: 'EZ FARMS',
-      statsBuilds: 'BUILDS',
+      ctaBlocks: 'Explore Blocks',
+      ctaBuilds: 'Basic Builds',
+    },
+    portals: {
+      kicker: 'CHOOSE YOUR CHAPTER',
+      heading: 'OPEN THE WORKSHOP',
+      lead: 'Jump straight into the interactive block catalog, tiny starter resource farms, or foolproof first-launch blueprints.',
+      blocksTitle: 'AERONAUTICS BLOCKS',
+      blocksPitch:
+        'Hot air envelopes, smart propellers, levitite stones, cockpit dials, and off-road tunnel drills — every block explained in plain playful English & Thai.',
+      blocksCta: 'Open Blocks Wiki',
+      farmsTitle: 'EZ STARTER FARMS',
+      farmsPitch:
+        'Three stress-free Create machines for endless Iron, Andesite Alloy, and Brass before you build your fleet.',
+      farmsCta: 'Open EZ Farms',
+      buildsTitle: 'BASIC STARTER BUILDS',
+      buildsPitch:
+        'Follow two simple step-by-step blueprints to launch your very first flying airship and bouncy off-road car.',
+      buildsCta: 'Open Builds',
     },
     blocks: {
-      sectionKicker: 'SECTION 01 // CATALOG',
+      sectionKicker: 'WORKSHOP CATALOG',
       sectionTitle: 'AERONAUTICS BLOCKS',
       sectionLead: 'Tap any contraption plate for an animated schematic, ingredients, and toddler-simple step-by-step instructions.',
       searchPlaceholder: 'Search blocks (e.g. propeller, levitite, ใบพัด)...',
       allCategories: 'All Blocks',
-      showingCount: (shown, total) => `Showing ${shown} of ${total} plates`,
       clearFilters: 'Reset filters',
-      inspectCta: 'Inspect Dossier',
+      inspectCta: 'Inspect',
     },
     farms: {
-      sectionKicker: 'SECTION 02 // RESOURCE LOOPS',
+      sectionKicker: 'RESOURCE LOOPS',
       sectionTitle: 'EZ STARTER FARMS',
       sectionLead: 'Three tiny, stress-free Create machines for unlimited Iron, Andesite Alloy, and Brass before building your fleet.',
       recipeLabel: 'AUTOMATION LOOP',
       openGuide: 'Open Farm Guide',
     },
     builds: {
-      sectionKicker: 'SECTION 03 // FIRST LAUNCH',
+      sectionKicker: 'FIRST LAUNCH',
       sectionTitle: 'BASIC STARTER BUILDS',
       sectionLead: 'Ready to move? Follow these two foolproof starter blueprints to build your very first flying airship and off-road car.',
       blueprintLabel: 'STARTER BLUEPRINT',
@@ -200,7 +225,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     states: {
       loadingTitle: 'Warming Up The Boiler...',
       errorTitle: 'Workshop Link Offline',
-      errorDesc: 'Could not connect to the Spring Boot wiki server on port 8080.',
+      errorDesc: 'Could not connect to the Spring Boot wiki server.',
       retry: 'Reconnect',
       emptyTitle: 'No Matching Plates',
       emptyDesc: 'Try a different keyword or reset your category filter.',
@@ -230,7 +255,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       uploadMedia: 'Upload Image / GIF',
       uploading: 'Uploading...',
       removeMedia: 'Remove Image',
-      mediaHint: 'PNG, JPG, WebP, or GIF up to 4MB.',
+      mediaHint: 'PNG, JPG, WebP, or GIF up to 10MB.',
       addStep: 'Add Step',
       addIngredient: 'Add Part',
       fields: {
@@ -261,14 +286,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       subtitle: 'คู่มือภาพวิศวกรลอยฟ้า',
     },
     intro: {
-      badge: 'แฟ้มคู่มือโรงช่าง // เล่มที่ 40',
+      badge: 'แฟ้มคู่มือโรงช่าง',
       skip: 'ข้ามอินโทร',
     },
     nav: {
-      blocks: 'บล็อกทั้งหมด',
-      farms: 'ฟาร์มเริ่มต้น',
-      builds: 'ต่อเรือ & รถ',
-      admin: 'สตูดิโอแอดมิน',
+      home: 'หน้าแรก',
+      blocks: 'บล็อก',
+      farms: 'ฟาร์มง่าย',
+      builds: 'ต่อยาน',
+      admin: 'แอดมิน',
       backToWiki: 'กลับหน้าคู่มือ',
       langToggleAria: 'สลับภาษาไทยและอังกฤษ',
     },
@@ -276,38 +302,51 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       issueTag: 'คู่มือภาคสนาม // ไทย · EN',
       lead: 'รวมทุกเฟือง ลูกโป่งลมร้อน ฟาร์มเริ่มต้น และเรือเหาะฟิสิกส์ อธิบายเข้าใจง่ายแบบเด็ก 5 ขวบก็ต่อเรือขึ้นฟ้าได้!',
       scrollCue: 'เลื่อนลงเพื่อปล่อยเรือ',
-      ctaBlocks: 'สำรวจ 35 บล็อก',
-      ctaFarms: 'ดูฟาร์มสุดง่าย',
-      statsBlocks: 'บล็อก',
-      statsFarms: 'ฟาร์มง่าย',
-      statsBuilds: 'แบบต่อเริ่มต้น',
+      ctaBlocks: 'สำรวจบล็อก',
+      ctaBuilds: 'แบบต่อเริ่มต้น',
+    },
+    portals: {
+      kicker: 'เลือกหมวดที่อยากเรียนรู้',
+      heading: 'เปิดประตูโรงช่าง',
+      lead: 'เลือกเข้าสารานุกรมบล็อกทั้งหมด ฟาร์มวัตถุดิบสุดง่าย หรือพิมพ์เขียวต่อเรือเหาะและรถคันแรกของคุณ',
+      blocksTitle: 'สารานุกรมบล็อก AERONAUTICS',
+      blocksPitch:
+        'ผ้าใบลูกโป่งลมร้อน ใบพัดอัจฉริยะ หินลอยฟ้า เซนเซอร์ห้องนักบิน และหัวเจาะอุโมงค์ อธิบายเข้าใจง่ายทุกชิ้น',
+      blocksCta: 'เปิดหน้าบล็อก',
+      farmsTitle: 'ฟาร์มเริ่มต้นสุดง่าย',
+      farmsPitch:
+        'เครื่องจักรขนาดจิ๋วปั๊ม เหล็ก แอนดีไซต์ และทองเหลืองแบบไม่จำกัด ก่อนเริ่มสร้างกองเรือเหาะของคุณ',
+      farmsCta: 'เปิดหน้าฟาร์ม',
+      buildsTitle: 'แบบต่อเรือ & รถเริ่มต้น',
+      buildsPitch:
+        'ทำตามพิมพ์เขียวสุดง่ายทีละขั้น เพื่อปล่อยเรือเหาะลอยฟ้าและรถออฟโรดคันแรกของคุณ',
+      buildsCta: 'เปิดหน้าพิมพ์เขียว',
     },
     blocks: {
-      sectionKicker: 'บทที่ 01 // สารานุกรมบล็อก',
+      sectionKicker: 'สารานุกรมบล็อก',
       sectionTitle: 'บล็อก AERONAUTICS',
       sectionLead: 'คลิกที่การ์ดไหนก็ได้เพื่อดูภาพไดอะแกรมขยับได้ รายการชิ้นส่วน และวิธีใช้ทีละขั้นตอนแบบเข้าใจง่ายสุดๆ',
       searchPlaceholder: 'ค้นหาบล็อก (เช่น ใบพัด, เลวิไทต์, propeller)...',
       allCategories: 'บล็อกทั้งหมด',
-      showingCount: (shown, total) => `แสดง ${shown} จาก ${total} รายการ`,
       clearFilters: 'ล้างตัวกรอง',
-      inspectCta: 'เปิดอ่านคู่มือ',
+      inspectCta: 'เปิดอ่าน',
     },
     farms: {
-      sectionKicker: 'บทที่ 02 // สายพานวัตถุดิบ',
+      sectionKicker: 'สายพานวัตถุดิบ',
       sectionTitle: 'ฟาร์มเริ่มต้นสุดง่าย',
-      sectionLead: '3 เครื่องจักรขนาดจิ๋วปั๊ม เหล็ก แอนดีไซต์ และทองเหลืองแบบไม่จำกัด ก่อนเริ่มสร้างกองเรือเหาะของคุณ',
+      sectionLead: 'เครื่องจักรขนาดจิ๋วปั๊ม เหล็ก แอนดีไซต์ และทองเหลืองแบบไม่จำกัด ก่อนเริ่มสร้างกองเรือเหาะของคุณ',
       recipeLabel: 'ลูปอัตโนมัติ',
       openGuide: 'เปิดวิธีสร้างฟาร์ม',
     },
     builds: {
-      sectionKicker: 'บทที่ 03 // ปล่อยยานลำแรก',
+      sectionKicker: 'ปล่อยยานลำแรก',
       sectionTitle: 'แบบต่อเรือ & รถเริ่มต้น',
-      sectionLead: 'พร้อมออกซิ่งหรือยัง? ทำตามพิมพ์เขียวสุดง่าย 2 แบบนี้เพื่อสร้างเรือเหาะและรถออฟโรดคันแรกของคุณ',
+      sectionLead: 'พร้อมออกซิ่งหรือยัง? ทำตามพิมพ์เขียวสุดง่ายนี้เพื่อสร้างเรือเหาะและรถออฟโรดคันแรกของคุณ',
       blueprintLabel: 'พิมพ์เขียวเริ่มต้น',
       openBlueprint: 'เปิดพิมพ์เขียว',
     },
     modal: {
-      eli5Heading: 'อธิบายง่ายๆ แบบเข้าใจใน 10 วิ',
+      eli5Heading: 'อธิบายง่ายๆ แบบเข้าใจในไม่กี่วิ',
       stepsHeading: 'วิธีใช้งานทีละขั้น',
       ingredientsHeading: 'ชิ้นส่วนที่ต้องเตรียม',
       funFactHeading: 'ทริกลับจากช่างใหญ่',
@@ -330,7 +369,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     states: {
       loadingTitle: 'กำลังอุ่นหม้อต้มไอน้ำ...',
       errorTitle: 'เชื่อมต่อโรงช่างไม่ได้',
-      errorDesc: 'ไม่พบเซิร์ฟเวอร์ Spring Boot ที่พอร์ต 8080 กรุณาตรวจสอบว่าเปิดเซิร์ฟเวอร์แล้ว',
+      errorDesc: 'ไม่พบเซิร์ฟเวอร์ Spring Boot กรุณาตรวจสอบการเชื่อมต่อ',
       retry: 'ลองเชื่อมต่อใหม่',
       emptyTitle: 'ไม่พบบล็อกที่ค้นหา',
       emptyDesc: 'ลองเปลี่ยนคำค้นหา หรือกดล้างตัวกรองหมวดหมู่',
@@ -360,7 +399,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       uploadMedia: 'อัปโหลดรูป / GIF',
       uploading: 'กำลังอัปโหลด...',
       removeMedia: 'ลบรูปออก',
-      mediaHint: 'รองรับ PNG, JPG, WebP หรือ GIF ขนาดไม่เกิน 4MB',
+      mediaHint: 'รองรับ PNG, JPG, WebP หรือ GIF ขนาดไม่เกิน 10MB',
       addStep: 'เพิ่มขั้นตอน',
       addIngredient: 'เพิ่มชิ้นส่วน',
       fields: {

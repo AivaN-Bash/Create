@@ -99,22 +99,22 @@ export function AdminStudio({
 
     return (
       <main className="blueprint-bg flex min-h-screen items-center justify-center px-4 pt-24 pb-16">
-        <div className="chamfer-plate w-full max-w-md border border-[#D4A14B]/70 bg-[#1E1B18] p-7 shadow-[6px_6px_0_#F05A22]">
+        <div className="chamfer-plate w-full max-w-md border border-[#E6B84C]/70 bg-[#181E27] p-7 shadow-[6px_6px_0_#9C7522]">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center bg-[#F05A22] text-[#141210]">
+            <span className="flex h-11 w-11 items-center justify-center bg-[#E6B84C] text-[#11151B]">
               <KeyRound className="h-5 w-5" />
             </span>
             <div>
-              <p className="font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#D4A14B] uppercase">
+              <p className="font-mono-tech text-[11px] font-bold tracking-[0.2em] text-[#58B8B0] uppercase">
                 {t.admin.title}
               </p>
-              <h1 className="font-display text-4xl leading-none font-black text-[#F3EBDC] uppercase">
+              <h1 className="font-display text-4xl leading-none font-black text-[#EFECE4] uppercase">
                 {t.admin.pinTitle}
               </h1>
             </div>
           </div>
 
-          <p className="mt-4 text-sm text-[#AEA391]">{t.admin.pinDesc}</p>
+          <p className="mt-4 text-sm text-[#9AA5B4]">{t.admin.pinDesc}</p>
 
           <form onSubmit={handlePinSubmit} className="mt-6 space-y-4">
             <input
@@ -124,24 +124,24 @@ export function AdminStudio({
               value={pinInput}
               onChange={(e) => setPinInput(e.target.value)}
               placeholder={t.admin.pinPlaceholder}
-              className="font-mono-tech w-full border border-[#332D26] bg-[#141210] px-4 py-3 text-lg tracking-[0.3em] text-[#F3EBDC] placeholder-[#AEA391]/50"
+              className="font-mono-tech w-full border border-[#2B3544] bg-[#11151B] px-4 py-3 text-lg tracking-[0.3em] text-[#EFECE4] placeholder-[#9AA5B4]/50"
             />
             {displayedAuthError && (
-              <p className="border border-[#E03A3A] bg-[#E03A3A]/15 px-3 py-2 text-xs font-bold text-[#F3EBDC]">
+              <p className="border border-[#F06A6A] bg-[#B83232]/20 px-3 py-2 text-xs font-bold text-[#EFECE4]">
                 {displayedAuthError}
               </p>
             )}
             <button
               type="submit"
               disabled={verifying}
-              className="chamfer-plate-sm flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#F05A22] px-5 py-3 text-sm font-black tracking-widest text-[#141210] uppercase shadow-[4px_4px_0_#F3EBDC]"
+              className="chamfer-plate-sm flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#E6B84C] px-5 py-3 text-sm font-black tracking-widest text-[#11151B] uppercase shadow-[4px_4px_0_#9C7522] hover:bg-[#F5CE6E]"
             >
               {verifying ? t.admin.unlocking : t.admin.unlockBtn}
             </button>
           </form>
 
           {import.meta.env.DEV && (
-            <p className="font-mono-tech mt-4 text-center text-xs text-[#D4A14B]/80">
+            <p className="font-mono-tech mt-4 text-center text-xs text-[#E6B84C]/80">
               {t.admin.pinHint}
             </p>
           )}
@@ -151,25 +151,28 @@ export function AdminStudio({
   }
 
   return (
-    <main className="blueprint-bg min-h-screen px-4 pt-24 pb-20 sm:px-8">
+    <main className="blueprint-bg min-h-screen px-4 pt-28 pb-20 sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#332D26] pb-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#2B3544] pb-6">
           <div>
-            <p className="font-mono-tech flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-[#D4A14B] uppercase">
-              <Wrench className="h-3.5 w-3.5 text-[#F05A22]" />
-              WORKSHOP CRUD // LIVE H2 DATABASE
-            </p>
-            <h1 className="font-display mt-1 text-5xl leading-none font-black text-[#F3EBDC] uppercase sm:text-6xl">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-[3px] w-6 bg-[#E6B84C]" />
+              <p className="font-mono-tech flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-[#58B8B0] uppercase">
+                <Wrench className="h-3.5 w-3.5 text-[#E6B84C]" />
+                WORKSHOP CRUD
+              </p>
+            </div>
+            <h1 className="font-display mt-2 text-5xl leading-none font-black text-[#EFECE4] uppercase sm:text-6xl">
               {t.admin.title}
             </h1>
-            <p className="mt-2 text-sm text-[#AEA391]">{t.admin.subtitle}</p>
+            <p className="mt-2 text-sm text-[#9AA5B4]">{t.admin.subtitle}</p>
           </div>
 
           <div className="flex items-center gap-3">
             {toast && (
               <span
                 role="status"
-                className="font-mono-tech inline-flex items-center gap-1.5 border border-[#5EB86E] bg-[#1E1B18] px-3 py-2 text-xs font-bold text-[#5EB86E]"
+                className="font-mono-tech inline-flex items-center gap-1.5 border border-[#5CC47E] bg-[#181E27] px-3 py-2 text-xs font-bold text-[#5CC47E]"
               >
                 <Check className="h-4 w-4" />
                 {toast}
@@ -178,7 +181,7 @@ export function AdminStudio({
             <button
               type="button"
               onClick={onLock}
-              className="inline-flex cursor-pointer items-center gap-2 border border-[#D4A14B]/70 bg-[#1E1B18] px-4 py-2.5 text-xs font-bold tracking-wider text-[#D4A14B] uppercase hover:bg-[#D4A14B] hover:text-[#141210]"
+              className="inline-flex cursor-pointer items-center gap-2 border border-[#E6B84C]/70 bg-[#181E27] px-4 py-2.5 text-xs font-bold tracking-wider text-[#E6B84C] uppercase hover:bg-[#E6B84C] hover:text-[#11151B]"
             >
               <Lock className="h-3.5 w-3.5" />
               {t.admin.lockBtn}
@@ -198,10 +201,10 @@ export function AdminStudio({
                     setSelectedId(null);
                     setDraftType(entryType);
                   }}
-                  className={`chamfer-plate-sm flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-0.5 border px-2 py-2 text-xs font-black tracking-wider uppercase shadow-[4px_4px_0_#F3EBDC] transition-transform hover:-translate-y-0.5 ${
+                  className={`chamfer-plate-sm flex min-h-[52px] cursor-pointer flex-col items-center justify-center gap-0.5 border px-2 py-2 text-xs font-black tracking-wider uppercase shadow-[4px_4px_0_#9C7522] transition-transform hover:-translate-y-0.5 ${
                     selectedId === null && draftType === entryType
-                      ? 'border-[#F05A22] bg-[#F05A22] text-[#141210]'
-                      : 'border-[#332D26] bg-[#1E1B18] text-[#F3EBDC] hover:border-[#F05A22]'
+                      ? 'border-[#E6B84C] bg-[#E6B84C] text-[#11151B]'
+                      : 'border-[#2B3544] bg-[#181E27] text-[#EFECE4] hover:border-[#E6B84C]'
                   }`}
                 >
                   <Plus className="h-4 w-4" />
@@ -210,35 +213,35 @@ export function AdminStudio({
               ))}
             </div>
 
-            <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-4">
+            <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-4">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#D4A14B]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#E6B84C]" />
                 <input
                   type="text"
                   value={filterText}
                   onChange={(e) => setFilterText(e.target.value)}
                   placeholder={t.admin.searchPlaceholder}
-                  className="w-full border border-[#332D26] bg-[#141210] py-2 pr-3 pl-9 text-sm text-[#F3EBDC]"
+                  className="w-full border border-[#2B3544] bg-[#11151B] py-2 pr-3 pl-9 text-sm text-[#EFECE4]"
                 />
               </div>
 
               <div className="mt-3 max-h-[58vh] space-y-1.5 overflow-y-auto pr-1">
                 {error ? (
-                  <div className="border border-[#E03A3A] bg-[#141210] p-4 text-center">
-                    <AlertTriangle className="mx-auto h-5 w-5 text-[#E03A3A]" />
-                    <p className="mt-2 text-xs font-bold text-[#F3EBDC]">{t.states.errorTitle}</p>
-                    <p className="mt-1 text-[11px] text-[#AEA391]">{error}</p>
+                  <div className="border border-[#F06A6A] bg-[#11151B] p-4 text-center">
+                    <AlertTriangle className="mx-auto h-5 w-5 text-[#F06A6A]" />
+                    <p className="mt-2 text-xs font-bold text-[#EFECE4]">{t.states.errorTitle}</p>
+                    <p className="mt-1 text-[11px] text-[#9AA5B4]">{error}</p>
                     <button
                       type="button"
                       onClick={onRetry}
-                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 bg-[#F05A22] px-3 py-1.5 text-[11px] font-black text-[#141210] uppercase"
+                      className="mt-3 inline-flex cursor-pointer items-center gap-1.5 bg-[#E6B84C] px-3 py-1.5 text-[11px] font-black text-[#11151B] uppercase"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       {t.states.retry}
                     </button>
                   </div>
                 ) : loading ? (
-                  <p className="font-mono-tech py-6 text-center text-xs text-[#D4A14B]">
+                  <p className="font-mono-tech py-6 text-center text-xs text-[#E6B84C]">
                     {t.states.loadingTitle}
                   </p>
                 ) : (
@@ -251,8 +254,8 @@ export function AdminStudio({
                         onClick={() => setSelectedId(item.id)}
                         className={`flex w-full cursor-pointer items-center justify-between border px-3 py-2.5 text-left transition-colors ${
                           isActive
-                            ? 'border-[#F05A22] bg-[#F05A22] text-[#141210]'
-                            : 'border-[#332D26] bg-[#141210] text-[#F3EBDC] hover:border-[#D4A14B]'
+                            ? 'border-[#E6B84C] bg-[#E6B84C] text-[#11151B]'
+                            : 'border-[#2B3544] bg-[#11151B] text-[#EFECE4] hover:border-[#E6B84C]'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -261,19 +264,12 @@ export function AdminStudio({
                           </p>
                           <p
                             className={`font-mono-tech text-[10px] uppercase ${
-                              isActive ? 'text-[#141210]/80' : 'text-[#AEA391]'
+                              isActive ? 'text-[#11151B]/80' : 'text-[#9AA5B4]'
                             }`}
                           >
                             {t.categories[item.category]}
                           </p>
                         </div>
-                        <span
-                          className={`font-mono-tech shrink-0 text-[11px] font-bold ${
-                            isActive ? 'text-[#141210]' : 'text-[#D4A14B]'
-                          }`}
-                        >
-                          #{String(item.sortOrder).padStart(2, '0')}
-                        </span>
                       </button>
                     );
                   })

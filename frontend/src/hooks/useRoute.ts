@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type AppRoute = '/' | '/admin';
+export type AppRoute = '/' | '/blocks' | '/farms' | '/builds' | '/admin';
 
 function parseRoute(pathname: string): AppRoute {
-  return pathname === '/admin' || pathname.startsWith('/admin/') ? '/admin' : '/';
+  if (pathname === '/blocks' || pathname.startsWith('/blocks/')) return '/blocks';
+  if (pathname === '/farms' || pathname.startsWith('/farms/')) return '/farms';
+  if (pathname === '/builds' || pathname.startsWith('/builds/')) return '/builds';
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return '/admin';
+  return '/';
 }
-
-type DocumentWithTransition = Document & {
-  startViewTransition?: (callback: () => void) => void;
-};
 
 export function useRoute() {
   const [route, setRoute] = useState<AppRoute>(() => parseRoute(window.location.pathname));
@@ -23,22 +23,13 @@ export function useRoute() {
 
   const navigate = useCallback((next: AppRoute) => {
     if (parseRoute(window.location.pathname) === next) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    const applyNavigation = () => {
-      window.history.pushState({}, '', next);
-      setRoute(next);
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    };
-
-    const doc = document as DocumentWithTransition;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof doc.startViewTransition === 'function' && !prefersReduced) {
-      doc.startViewTransition(applyNavigation);
-    } else {
-      applyNavigation();
-    }
+    window.history.pushState({}, '', next);
+    setRoute(next);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
   return { route, navigate };

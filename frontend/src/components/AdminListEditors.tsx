@@ -20,9 +20,9 @@ export function AdminListEditors({
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
       {/* Parts */}
-      <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-5">
+      <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-5">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono-tech text-xs font-bold tracking-[0.18em] text-[#D4A14B] uppercase">
+          <h3 className="font-mono-tech text-xs font-bold tracking-[0.18em] text-[#58B8B0] uppercase">
             {t.admin.fields.ingredients}
           </h3>
           <button
@@ -30,7 +30,7 @@ export function AdminListEditors({
             onClick={() =>
               onChangeIngredients([...ingredients, { nameEn: '', nameTh: '', qty: '1x' }])
             }
-            className="inline-flex cursor-pointer items-center gap-1 border border-[#D4A14B] px-2.5 py-1 text-xs font-bold text-[#D4A14B] hover:bg-[#D4A14B] hover:text-[#141210]"
+            className="inline-flex cursor-pointer items-center gap-1 border border-[#E6B84C] px-2.5 py-1 text-xs font-bold text-[#E6B84C] hover:bg-[#E6B84C] hover:text-[#11151B]"
           >
             <Plus className="h-3.5 w-3.5" />
             {t.admin.addIngredient}
@@ -49,7 +49,7 @@ export function AdminListEditors({
                     )
                   )
                 }
-                className="col-span-5 border border-[#332D26] bg-[#141210] px-2.5 py-2 text-xs text-[#F3EBDC]"
+                className="col-span-5 border border-[#2B3544] bg-[#11151B] px-2.5 py-2 text-xs text-[#EFECE4]"
               />
               <input
                 placeholder="ชื่อชิ้นส่วน TH"
@@ -61,7 +61,7 @@ export function AdminListEditors({
                     )
                   )
                 }
-                className="col-span-4 border border-[#332D26] bg-[#141210] px-2.5 py-2 text-xs text-[#F3EBDC]"
+                className="col-span-4 border border-[#2B3544] bg-[#11151B] px-2.5 py-2 text-xs text-[#EFECE4]"
               />
               <input
                 placeholder="1x"
@@ -73,13 +73,13 @@ export function AdminListEditors({
                     )
                   )
                 }
-                className="font-mono-tech col-span-2 border border-[#332D26] bg-[#141210] px-2 py-2 text-xs text-[#D4A14B]"
+                className="font-mono-tech col-span-2 border border-[#2B3544] bg-[#11151B] px-2 py-2 text-xs text-[#E6B84C]"
               />
               <button
                 type="button"
                 aria-label="Remove ingredient"
                 onClick={() => onChangeIngredients(ingredients.filter((_, i) => i !== idx))}
-                className="col-span-1 flex cursor-pointer items-center justify-center border border-[#332D26] bg-[#141210] text-[#AEA391] hover:border-[#E03A3A] hover:text-[#E03A3A]"
+                className="col-span-1 flex cursor-pointer items-center justify-center border border-[#2B3544] bg-[#11151B] text-[#9AA5B4] hover:border-[#F06A6A] hover:text-[#F06A6A]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -89,15 +89,15 @@ export function AdminListEditors({
       </div>
 
       {/* Steps */}
-      <div className="chamfer-plate border border-[#332D26] bg-[#1E1B18] p-5">
+      <div className="chamfer-plate border border-[#2B3544] bg-[#181E27] p-5">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono-tech text-xs font-bold tracking-[0.18em] text-[#D4A14B] uppercase">
+          <h3 className="font-mono-tech text-xs font-bold tracking-[0.18em] text-[#58B8B0] uppercase">
             {t.admin.fields.steps}
           </h3>
           <button
             type="button"
             onClick={() => onChangeSteps([...steps, { en: '', th: '' }])}
-            className="inline-flex cursor-pointer items-center gap-1 border border-[#D4A14B] px-2.5 py-1 text-xs font-bold text-[#D4A14B] hover:bg-[#D4A14B] hover:text-[#141210]"
+            className="inline-flex cursor-pointer items-center gap-1 border border-[#E6B84C] px-2.5 py-1 text-xs font-bold text-[#E6B84C] hover:bg-[#E6B84C] hover:text-[#11151B]"
           >
             <Plus className="h-3.5 w-3.5" />
             {t.admin.addStep}
@@ -114,7 +114,7 @@ export function AdminListEditors({
                     steps.map((row, i) => (i === idx ? { ...row, en: e.target.value } : row))
                   )
                 }
-                className="col-span-5 border border-[#332D26] bg-[#141210] px-2.5 py-2 text-xs text-[#F3EBDC]"
+                className="col-span-5 border border-[#2B3544] bg-[#11151B] px-2.5 py-2 text-xs text-[#EFECE4]"
               />
               <input
                 placeholder={`ขั้นที่ ${idx + 1} TH`}
@@ -124,13 +124,13 @@ export function AdminListEditors({
                     steps.map((row, i) => (i === idx ? { ...row, th: e.target.value } : row))
                   )
                 }
-                className="col-span-6 border border-[#332D26] bg-[#141210] px-2.5 py-2 text-xs text-[#F3EBDC]"
+                className="col-span-6 border border-[#2B3544] bg-[#11151B] px-2.5 py-2 text-xs text-[#EFECE4]"
               />
               <button
                 type="button"
                 aria-label="Remove step"
                 onClick={() => onChangeSteps(steps.filter((_, i) => i !== idx))}
-                className="col-span-1 flex cursor-pointer items-center justify-center border border-[#332D26] bg-[#141210] text-[#AEA391] hover:border-[#E03A3A] hover:text-[#E03A3A]"
+                className="col-span-1 flex cursor-pointer items-center justify-center border border-[#2B3544] bg-[#11151B] text-[#9AA5B4] hover:border-[#F06A6A] hover:text-[#F06A6A]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

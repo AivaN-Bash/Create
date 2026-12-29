@@ -91,21 +91,21 @@ export function IntroCurtain({ enabled, replayToken, t }: IntroCurtainProps) {
             opacity: 0,
             transition: springs.introSlash,
           }}
-          className="fixed inset-0 z-[60] flex cursor-pointer items-center justify-center overflow-hidden bg-[#141210] will-change-transform"
+          className="fixed inset-0 z-[60] flex cursor-pointer items-center justify-center overflow-hidden bg-[#11151B] will-change-transform"
         >
-          {/* -7deg vermilion leading slash */}
+          {/* -7deg burnished brass leading slash */}
           <motion.div
             initial={{ x: '-115%', rotate: -7 }}
             animate={{ x: '115%', rotate: -7 }}
             transition={springs.introSlash}
-            className="pointer-events-none absolute -inset-y-24 w-[44vw] bg-gradient-to-r from-transparent via-[#F05A22]/85 to-[#F05A22]"
+            className="pointer-events-none absolute -inset-y-24 w-[44vw] bg-gradient-to-r from-transparent via-[#E6B84C]/80 to-[#E6B84C]"
           />
 
           <div className="pointer-events-none relative z-10 text-center">
-            <p className="font-mono-tech text-xs tracking-[0.28em] text-[#D4A14B]">
+            <p className="font-mono-tech text-xs tracking-[0.28em] text-[#58B8B0]">
               {t.intro.badge}
             </p>
-            <p className="font-display mt-2 text-6xl font-black tracking-tight text-[#F3EBDC] sm:text-8xl">
+            <p className="font-display mt-2 text-6xl font-black tracking-tight text-[#EFECE4] sm:text-8xl">
               CREATE: AERONAUTICS
             </p>
           </div>
@@ -120,7 +120,7 @@ export function IntroCurtain({ enabled, replayToken, t }: IntroCurtainProps) {
             initial={{ x: '-65vw', y: '34vh', rotate: -14, scale: 0.62, opacity: 0.9 }}
             animate={{ x: '58vw', y: '-30vh', rotate: 8, scale: 1.04, opacity: 1 }}
             transition={springs.introSlash}
-            className="pointer-events-none absolute z-20 w-[340px] max-w-[70vw] select-none drop-shadow-[0_24px_40px_rgba(13,11,10,0.85)] sm:w-[460px]"
+            className="pointer-events-none absolute z-20 w-[340px] max-w-[70vw] select-none drop-shadow-[0_24px_40px_rgba(11,14,19,0.9)] sm:w-[460px]"
           />
 
           <button
@@ -129,7 +129,7 @@ export function IntroCurtain({ enabled, replayToken, t }: IntroCurtainProps) {
               e.stopPropagation();
               dismiss();
             }}
-            className="font-mono-tech absolute right-6 bottom-6 z-30 border border-[#D4A14B]/60 bg-[#1E1B18] px-4 py-2 text-xs font-bold tracking-[0.18em] text-[#F3EBDC] uppercase transition-colors hover:bg-[#F05A22] hover:text-[#141210]"
+            className="font-mono-tech absolute right-6 bottom-6 z-30 border border-[#E6B84C]/60 bg-[#181E27] px-4 py-2 text-xs font-bold tracking-[0.18em] text-[#EFECE4] uppercase transition-colors hover:bg-[#E6B84C] hover:text-[#11151B]"
           >
             {t.intro.skip}
           </button>

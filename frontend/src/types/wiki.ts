@@ -10,7 +10,7 @@ export type EntryCategory =
 
 export type Locale = 'en' | 'th';
 
-export type AccentTone = 'vermilion' | 'brass' | 'cyan' | 'amber' | 'emerald';
+export type AccentTone = 'brass' | 'copper' | 'emerald' | 'amber' | 'slate';
 
 export interface StepItem {
   en: string;
