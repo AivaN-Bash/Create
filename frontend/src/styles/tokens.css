@@ -1,0 +1,32 @@
+:root {
+  --bg-ground: #141210;
+  --bg-plate: #1e1b18;
+  --bg-scrim: #0d0b0a;
+  --border-plate: #332d26;
+  --ink-primary: #f3ebdc;
+  --ink-muted: #aea391;
+  --ink-ghost: #24201b;
+  --accent-vermilion: #f05a22;
+  --accent-brass: #d4a14b;
+  --status-ok: #5eb86e;
+  --status-danger: #e03a3a;
+  --status-info: #4da6c9;
+  --angle-slash: -7deg;
+
+  --font-display: 'Big Shoulders Display', 'Chakra Petch', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --body-leading: 1.58;
+}
+
+:root[lang='en'] {
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --body-leading: 1.58;
+}
+
+:root[lang='th'] {
+  --font-display: 'Chakra Petch', 'Big Shoulders Display', sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
+  --body-leading: 1.74;
+}

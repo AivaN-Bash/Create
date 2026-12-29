@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: var(--body-leading);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent-vermilion);
+    color: var(--bg-ground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-vermilion);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+:root[lang='th'] .font-display {
+  line-height: 1.15 !important;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Blueprint drafting canvas with subtle crosshair ticks */
+.blueprint-bg {
+  background-color: var(--bg-ground);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(212, 161, 75, 0.09) 1px, transparent 0),
+    linear-gradient(to right, rgba(243, 235, 220, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 235, 220, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px, 128px 128px, 128px 128px;
+}
+
+.catalog-plate {
+  content-visibility: auto;
+  contain-intrinsic-size: 320px;
+}
+
+/* 12px chamfered blueprint dog-ear corner */
+.chamfer-plate {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.chamfer-plate-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+/* Front hollow outline headline for Hero Z-sandwich */
+.hero-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink-primary);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 6px 14px rgba(13, 11, 10, 0.85));
+}
+
+@media (min-width: 768px) {
+  .hero-stroke-text {
+    -webkit-text-stroke: 2.5px var(--ink-primary);
+  }
+}
+
+/* GPU-only SVG contraption micro-animations */
+@keyframes cog-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cog-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hover-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1); opacity: 0.9; }
+  50% { transform: scaleY(1.18); opacity: 1; }
+}
+
+@keyframes pulse-signal {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes belt-march {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(12px); }
+}
+
+@keyframes steam-drift {
+  0% { transform: translate(0px, 0px) scale(0.85); opacity: 0.9; }
+  100% { transform: translate(16px, -6px) scale(1.25); opacity: 0; }
+}
+
+.svg-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cog-spin 6s linear infinite;
+}
+
+.svg-spin-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cog-spin 1.8s linear infinite;
+}
+
+.svg-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cog-spin-rev 8s linear infinite;
+}
+
+.svg-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hover-bob 3.2s ease-in-out infinite;
+}
+
+.svg-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flame-flicker 0.9s ease-in-out infinite;
+}
+
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-signal 1.8s ease-in-out infinite;
+}
+
+.svg-belt {
+  animation: belt-march 1.1s linear infinite;
+}
+
+.svg-steam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: steam-drift 1.6s ease-out infinite;
+}
+
+/* Pause idle catalog SVG animations until hovered/focused to keep compositor cool */
+.diagram-idle .svg-spin,
+.diagram-idle .svg-spin-fast,
+.diagram-idle .svg-spin-rev,
+.diagram-idle .svg-bob,
+.diagram-idle .svg-flame,
+.diagram-idle .svg-pulse,
+.diagram-idle .svg-belt,
+.diagram-idle .svg-steam {
+  animation-play-state: paused;
+}
+
+.group:hover .diagram-idle .svg-spin,
+.group:hover .diagram-idle .svg-spin-fast,
+.group:hover .diagram-idle .svg-spin-rev,
+.group:hover .diagram-idle .svg-bob,
+.group:hover .diagram-idle .svg-flame,
+.group:hover .diagram-idle .svg-pulse,
+.group:hover .diagram-idle .svg-belt,
+.group:hover .diagram-idle .svg-steam,
+.group:focus-visible .diagram-idle .svg-spin,
+.group:focus-visible .diagram-idle .svg-spin-fast,
+.group:focus-visible .diagram-idle .svg-spin-rev,
+.group:focus-visible .diagram-idle .svg-bob,
+.group:focus-visible .diagram-idle .svg-flame,
+.group:focus-visible .diagram-idle .svg-pulse,
+.group:focus-visible .diagram-idle .svg-belt,
+.group:focus-visible .diagram-idle .svg-steam {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .svg-spin,
+  .svg-spin-fast,
+  .svg-spin-rev,
+  .svg-bob,
+  .svg-flame,
+  .svg-pulse,
+  .svg-belt,
+  .svg-steam {
+    animation: none !important;
+  }
+}

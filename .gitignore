@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Agent & IDE instruction / state files (never commit)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+COPILOT.md
+*.agent.md
+.cursor/
+.claude/
+.gemini/
+.antigravity/
+.windsurf/
+.vercel/
+.idea/
+.vscode/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Java / Spring Boot / Local H2 DB & uploads
+backend/target/
+backend/data/
+backend/uploads/
+*.mv.db
+*.trace.db
+*.jar
+!backend/mvnw*
+
+# OS & logs
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
